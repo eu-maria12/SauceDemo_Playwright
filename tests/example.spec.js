@@ -27,8 +27,8 @@ test('Não deve realizar login com senha inválida', async ({ page }) => {
     .toContainText('Username and password do not match');
 });
 
-// TESTE 3: Adicionar produto ao carrinho
-test('Deve adicionar produto ao carrinho', async ({ page }) => {
+// TESTE 3: Validar campos obrigatórios no checkout
+test('Não deve continuar o checkout sem preencher os dados obrigatórios', async ({ page }) => {
   await page.goto('https://www.saucedemo.com/');
 
   await page.locator('[data-test="username"]').fill(dadosTeste.usuario);
@@ -36,14 +36,16 @@ test('Deve adicionar produto ao carrinho', async ({ page }) => {
   await page.locator('[data-test="login-button"]').click();
 
   await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
-
   await page.locator('.shopping_cart_link').click();
 
-  await expect(page).toHaveURL(/cart.html/);
-  await expect(page.locator('.cart_item .inventory_item_name'))
-    .toHaveText('Sauce Labs Backpack');
+  await page.locator('[data-test="checkout"]').click();
+
+  // Tenta continuar sem preencher os campos
+  await page.locator('[data-test="continue"]').click();
+
+  // Verifica se o sistema apresenta a mensagem de campo obrigatório
+  await expect(page.locator('[data-test="error"]'))
+    .toContainText('Error: First Name is required');
 });
 
 // TESTE 4: Finalizar compra com dados fictícios

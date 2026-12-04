@@ -49,9 +49,9 @@ https://www.saucedemo.com/
 
 ## Dados utilizados nos testes
 Credenciais de acesso à aplicação SauceDemo:
-•	Usuário: [ standard_user ]
-•	Senha: [ secret_sauce ]
 
+- Usuário: `standard_user`
+- Senha: `secret_sauce`
 ## Resultado
 
 Os quatro cenários foram executados nos navegadores Chromium, Firefox e WebKit, totalizando 12 execuções aprovadas.
